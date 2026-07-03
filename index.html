@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>TODO LIST</h1>
+        <div class="forms-wrapper">
+          <form class="search-form" action="/search" method="get">
+            <label for="search-input"></label>
+            <input
+              class="search-input"
+              type="search-input"
+              id="search-input"
+              name="q"
+              placeholder="Search note..."
+              required
+            />
+            <button type="submit"></button>
+          </form>
+          <form class="selector-form">
+            <label for="task-select"></label>
+            <select class="task-select-option" name="tasks" id="task-select">
+              <option value="all">&nbsp;&nbsp;ALL</option>
+              <option value="complete">&nbsp;&nbsp;Complete</option>
+              <option value="incomplete">
+                &nbsp;&nbsp;Incomplete&nbsp;&nbsp;
+              </option>
+            </select>
+          </form>
+          <div>
+            <img
+              class="theme-switcher"
+              src="/images/vector-moon.svg"
+              alt="moon"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="main-wrapper">
+        <div class="checkbox-wrapper">
+          <ul>
+            <li class="list-checkbox">
+              <label class="label-checkbox">
+                <input class="checkbox" type="checkbox" name="task1" checked />
+                <span class="checkmark"></span>
+                <span class="checkbox-text">Первый элемент</span>
+              </label>
+            </li>
+            <li class="list-checkbox">
+              <label class="label-checkbox">
+                <input class="checkbox" type="checkbox" name="task2" />
+                <span class="checkmark"></span>
+                <span class="checkbox-text">Второй элемент</span>
+              </label>
+            </li>
+            <li class="list-checkbox">
+              <label class="label-checkbox">
+                <input class="checkbox" type="checkbox" name="task3" />
+                <span class="checkmark"></span>
+                <span class="checkbox-text">Третий элемент</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="button-wrapper">
+          <button class="button" id="add-note-button">
+            <span class="button-mark"></span>
+          </button>
+        </div>
+      </div>
+    </main>
+    <section class="popup-section hidden" id="pop-up" >
+      <div class="popup-wrapper">
+        <h1>NEW NOTE</h1>
+        <div class="popup-form-wrapper">
+          <form class="pop-up-form" action="/search" method="get">
+            <label for="search-input"></label>
+            <input
+              class="search-input"
+              type="search-input"
+              id="search-input"
+              name="q"
+              placeholder="Input your note..."
+              required
+            />
+          </form>
+          <div class="popup-button-wrapper">
+          <button class="cancel-popup">CANCEL</button>
+          <button class="apply-popup">APPLY</button>
+          </div>
+      </div>
+    </section>
+    <script src="script.js" defer></script>
+  </body>
+</html>

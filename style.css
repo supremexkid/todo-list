@@ -1,0 +1,262 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+li{
+    list-style-type: none;
+}
+
+button {
+  all: unset;
+  cursor: pointer; /* Возвращает курсор-указатель при наведении */
+}
+
+/*                                HEADER                                */
+
+h1{
+   text-align: center;
+   margin-top: 50px;
+   font-family: "Kanit", sans-serif;
+   font-weight: 500;
+   margin-bottom: 20px;
+}
+
+.forms-wrapper{
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+}
+
+/*                           SEARCH FORM                            */ 
+
+.search-form{
+    width: 595px;
+}
+
+input[type="search-input"] {
+  font-family: inherit; /* 1 */
+  font-size: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  margin: 0; /* 2 */
+}
+
+.search-input{
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    border: 1.5px solid #7241FF;
+    border-radius: 5px;
+}
+
+.search-input::placeholder {
+    color: #7241FF;
+    font-family: "Kanit", sans-serif;
+    font-weight: 400;
+}
+
+
+/*                         SELECTOR FORM                         */ 
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  background-image: url(/images/chevron-top.png);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 6px;
+}
+
+.task-select-option{
+    background-color: #7241FF;
+    border-radius: 5px;
+    font-family: "Kanit", sans-serif;
+    font-weight: 400;
+    color: #ffff;
+    width: 100%;
+    height: 38px;
+
+}
+
+
+/*                         THEME SWITCHER                        */ 
+
+.theme-switcher{
+    background-color: #7241FF;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+
+/*                                MAIN (CARDS)                             */
+
+.main-wrapper{
+    margin: 0 auto;
+    max-width: 520px;
+}
+.checkbox-wrapper{
+display: flex;
+}
+
+
+.checkbox {
+  display: none;
+}
+
+.label-checkbox{
+    display: flex;
+    align-items: center; /* ← Добавьте для вертикального выравнивания */
+    gap: 20px;
+    padding-bottom: 15px;
+    padding-top: 15px;
+    cursor: pointer;
+
+}
+
+.checkbox-wrapper ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.list-checkbox{
+   border-bottom: 1px solid rgba(114, 65, 255, 0.5);
+} 
+
+.checkmark {
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid rgba(114, 65, 255, 1);
+    border-radius: 2px;
+    display: inline-block;
+    position: relative;
+}
+
+.checkbox:checked + .checkmark {
+  background: #7241FF;
+  border-color: #7241FF;
+}
+
+.checkbox:checked + .checkmark::after{
+  content: '';
+  position: absolute;
+  background-image: url(/images/Rectangle.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  top: 0;     
+  left: 0;     
+  width: 100%; 
+  height: 100%; 
+
+ 
+}
+
+.checkbox-text{
+    font-family: "Kanit", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+}
+
+.list-checkbox:last-child {
+  border-bottom: none;
+}
+
+
+
+/*                                MAIN (BUTTON)                             */
+
+.button{
+    position: absolute;
+    bottom: 15px;
+    left: 70%;
+    width: 50px;
+    height: 50px;
+    background-color: #7241FF;
+    border-radius: 50%;
+    border-color: #7241FF;
+}
+
+.button-mark::after{
+content: '';
+  position: absolute;
+  background-image: url(/images/plus.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  top: 0;     
+  left: 0;     
+  width: 100%; 
+  height: 100%; 
+}
+
+
+
+/*                                POP UP                             */
+
+.popup-section{
+  width: 100%;   /* 100% ширины экрана */
+  height: 100%;  /* 100% высоты экрана */
+  margin: 0;  
+  z-index: 1000;
+  position: fixed; /*элемент привязывается к окну браузера и не двигается при скролле*/
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  
+}
+.hidden{
+display: none;
+}
+.popup-wrapper{
+    max-width: 500px;
+    max-height: fit-content;
+    position: absolute;
+    margin: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 25%;
+    background-color: #fff;
+    border: 2px solid #fff;
+    border-radius: 15px;
+}
+.popup-wrapper h1{
+  margin-top:2px;
+  margin-bottom: 26px;
+  font-size: 22px;
+}
+.popup-form-wrapper{
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.popup-button-wrapper{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 127px;
+    font-family: "Kanit", sans-serif;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.apply-popup{
+  background-color: #7241FF;
+  color:aliceblue;
+  padding: 8px 24px;
+  border-radius: 5px;
+}
+
+.cancel-popup{
+  border:2px solid #7241FF;
+  color:#7241FF;
+  padding: 8px 24px;
+  border-radius: 5px;
+}
