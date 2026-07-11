@@ -52,12 +52,14 @@
     <main>
       <div class="main-wrapper">
         <div class="checkbox-wrapper">
-          <ul>
+          <ul id="task-list">
             <li class="list-checkbox">
               <label class="label-checkbox">
                 <input class="checkbox" type="checkbox" name="task1" checked />
                 <span class="checkmark"></span>
                 <span class="checkbox-text">Первый элемент</span>
+                <img src="./images/edit.svg" alt="edit" class="edit-icon" />
+                <img src="./images/trash.svg" alt="trash" class="trash-icon">
               </label>
             </li>
             <li class="list-checkbox">
@@ -65,6 +67,8 @@
                 <input class="checkbox" type="checkbox" name="task2" />
                 <span class="checkmark"></span>
                 <span class="checkbox-text">Второй элемент</span>
+                <img src="./images/edit.svg" alt="edit" class="edit-icon" />
+                <img src="./images/trash.svg" alt="trash" class="trash-icon">
               </label>
             </li>
             <li class="list-checkbox">
@@ -72,6 +76,8 @@
                 <input class="checkbox" type="checkbox" name="task3" />
                 <span class="checkmark"></span>
                 <span class="checkbox-text">Третий элемент</span>
+                <img src="./images/edit.svg" alt="edit" class="edit-icon" />
+                <img src="./images/trash.svg" alt="trash" class="trash-icon">
               </label>
             </li>
           </ul>
@@ -92,7 +98,7 @@
             <input
               class="search-input"
               type="search-input"
-              id="search-input"
+              id="search-input-form"
               name="q"
               placeholder="Input your note..."
               required
@@ -100,7 +106,7 @@
           </form>
           <div class="popup-button-wrapper">
           <button class="cancel-popup">CANCEL</button>
-          <button class="apply-popup">APPLY</button>
+          <button class="apply-popup" id="apply-popup">APPLY</button>
           </div>
       </div>
     </section>

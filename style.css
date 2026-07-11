@@ -171,6 +171,10 @@ display: flex;
   border-bottom: none;
 }
 
+.edit-icon{
+    margin-left: auto;
+}
+
 
 
 /*                                MAIN (BUTTON)                             */
