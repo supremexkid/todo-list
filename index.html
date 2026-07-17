@@ -53,32 +53,34 @@
       <div class="main-wrapper">
         <div class="checkbox-wrapper">
           <ul id="task-list">
-            <li class="list-checkbox">
+            <li class="list-checkbox" data-note-id="1">
               <label class="label-checkbox">
                 <input class="checkbox" type="checkbox" name="task1" checked />
                 <span class="checkmark"></span>
                 <span class="checkbox-text">Первый элемент</span>
-                <img src="./images/edit.svg" alt="edit" class="edit-icon" />
-                <img src="./images/trash.svg" alt="trash" class="trash-icon">
               </label>
+              <img src="./images/edit.svg" alt="edit" class="edit-icon" />
+                <img src="./images/trash.svg" alt="trash" class="trash-icon" onclick="event.stopPropagation(); DeleteNote(1)">
+              
             </li>
-            <li class="list-checkbox">
+            <li class="list-checkbox" data-note-id="2">
               <label class="label-checkbox">
                 <input class="checkbox" type="checkbox" name="task2" />
                 <span class="checkmark"></span>
                 <span class="checkbox-text">Второй элемент</span>
+                </label>
                 <img src="./images/edit.svg" alt="edit" class="edit-icon" />
-                <img src="./images/trash.svg" alt="trash" class="trash-icon">
-              </label>
+                <img src="./images/trash.svg" alt="trash" class="trash-icon" onclick="event.stopPropagation(); DeleteNote(2)">
+              
             </li>
-            <li class="list-checkbox">
+            <li class="list-checkbox" data-note-id="3">
               <label class="label-checkbox">
                 <input class="checkbox" type="checkbox" name="task3" />
                 <span class="checkmark"></span>
                 <span class="checkbox-text">Третий элемент</span>
+                </label>
                 <img src="./images/edit.svg" alt="edit" class="edit-icon" />
-                <img src="./images/trash.svg" alt="trash" class="trash-icon">
-              </label>
+                <img src="./images/trash.svg" alt="trash" class="trash-icon" onclick="event.stopPropagation(); DeleteNote(3)">
             </li>
           </ul>
         </div>

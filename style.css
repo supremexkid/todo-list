@@ -130,7 +130,9 @@ display: flex;
 }
 
 .list-checkbox{
-   border-bottom: 1px solid rgba(114, 65, 255, 0.5);
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid rgba(114, 65, 255, 0.5);
 } 
 
 .checkmark {
@@ -173,8 +175,12 @@ display: flex;
 
 .edit-icon{
     margin-left: auto;
+    width: 14px;
 }
 
+.trash-icon{
+  width: 18px;
+}
 
 
 /*                                MAIN (BUTTON)                             */

@@ -1,3 +1,28 @@
+
+const AllNotes = [
+    { id: 1, text: "Первый элемент" },
+    { id: 2, text: "Второй элемент" },
+    { id: 3, text: "Третий элемент" }
+];
+let nextId = 4; // счётчик для уникальных ID
+
+// Удаление Note из списка
+
+const DeleteNote = function(noteId){
+    const id = Number(noteId);
+    for(let i = 0; i < AllNotes.length; i++){
+        if (AllNotes[i].id === id){
+            AllNotes.splice(i, 1);
+            const listItem = document.querySelector(`li[data-note-id="${noteId}"]`);
+            if (listItem) {
+                listItem.remove();
+            }
+            
+            break;
+        }
+    }
+}
+
 const newNote = document.getElementById('add-note-button');
 
 newNote.addEventListener('click', function (event){
@@ -7,7 +32,6 @@ newNote.addEventListener('click', function (event){
 })
 
 // закрытие Note по клику на затемненный фон
-
 const closeNote = document.getElementById('pop-up');
 
 closeNote.addEventListener('click', function (event){
@@ -50,19 +74,39 @@ saveNote.addEventListener('click', function (event){
     const TrashIcon = document.createElement('img');
     TrashIcon.classList.add('trash-icon');
     TrashIcon.src = "./images/trash.svg";
+    TrashIcon.addEventListener('click', function(event) {
+        event.stopPropagation();
+        const listItem = this.closest('li'); // находим родительский li
+        const noteId = listItem.dataset.noteId; // читаем ID
+    DeleteNote(noteId);
+});
     
     list.appendChild(labelCheckbox); // добавляем label в li
     labelCheckbox.appendChild(inputCheckbox); // добавляем input в label
     labelCheckbox.appendChild(spanCheckbox); // добавляем span в label
     labelCheckbox.appendChild(spanText); // добавляем span для текста в label   
-    labelCheckbox.appendChild(EditIcon);
-    labelCheckbox.appendChild(TrashIcon);
+    list.appendChild(EditIcon);
+    list.appendChild(TrashIcon);
 
 
 
     spanText.textContent = value;
+    const noteObject = {
+        id: nextId,  // уникальный номер
+        text: value  // текст заметки
+
+    }
+
+    AllNotes.push(noteObject)
+    // Привязываем ID к DOM-элементу
+    list.dataset.noteId = nextId;
+    nextId++; // увеличиваем счётчик для следующей заметки
+
     const ul = document.getElementById('task-list'); // находим родительский ul на странице и добавляем туда li
     ul.append(list);
     closeNote.classList.add('hidden');
 })
+
+
+
 
